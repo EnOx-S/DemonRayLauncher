@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
     <head>
         <meta charset="UTF-8">
@@ -7,19 +8,14 @@
     <body class="hide">
         <div class="dragbar"></div>
         <div class="frame">
-            <div id="minimize" class="button-frame icon-minimize"></div>
-            <div id="maximize" class="button-frame icon-maximize"></div>
-            <div id="close" class="button-frame icon-close"></div>
+            <button id="minimize" class="button-frame icon-minimize" aria-label="Minimize"></button>
+            <button id="maximize" class="button-frame icon-maximize" aria-label="Maximize"></button>
+            <button id="close" class="button-frame icon-close" aria-label="Close"></button>
         </div>
 
         <div class="preload-content">
             <div class="preload-progress">
                 <span class="dot"></span>
-                <div class="dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
             </div>
             <div class="preload-title" id="preload-title"></div>
         </div>

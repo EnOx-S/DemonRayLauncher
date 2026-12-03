@@ -39,15 +39,16 @@ class Login {
     }
 
     async refreshData() {
-        document.querySelector('.player-role').innerHTML = '';
-        document.querySelector('.player-monnaie').innerHTML = '';
+        const roleEl = document.querySelector('.player-role');
+        const monnaieEl = document.querySelector('.player-monnaie');
+        if (roleEl) roleEl.innerHTML = '';
+        if (monnaieEl) monnaieEl.innerHTML = '';
         await this.initOthers();
         await this.initPreviewSkin();
         hideLoadingOverlay();
     }
 
     async initPreviewSkin() {
-        console.log('initPreviewSkin called');
         const baseUrl = settings_url.endsWith('/') ? settings_url : `${settings_url}/`;
         const websiteUrl = pkg.env === 'azuriom' ? `${baseUrl}` : this.config.azauth;
         const uuid = (await this.database.get('1234', 'accounts-selected')).value;
@@ -63,53 +64,66 @@ class Login {
         const uuid = (await this.database.get('1234', 'accounts-selected')).value;
         const account = (await this.database.get(uuid.selected, 'accounts')).value;
 
+        this.updatePlayerName(account);
         this.updateRole(account);
         this.updateMoney(account);
         this.updateWhitelist(account);
         await this.updateBackground(account);
     }
 
+    updatePlayerName(account) {
+        const playerName = document.querySelector('.player-name');
+        if (playerName && account?.name) {
+            playerName.textContent = account.name;
+        }
+    }
+
     updateRole(account) {
+        const roleEl = document.querySelector('.player-role');
+        if (!roleEl) return;
         if (this.config.role && account.user_info.role) {
-            const blockRole = document.createElement("div");
-            blockRole.innerHTML = `<div>${t('grade')}: ${account.user_info.role.name}</div>`;
-            document.querySelector('.player-role').appendChild(blockRole);
+            roleEl.style.display = '';
+            roleEl.textContent = account.user_info.role.name;
         } else {
-            document.querySelector(".player-role").style.display = "none";
+            roleEl.style.display = 'none';
         }
     }
 
     updateMoney(account) {
+        const monnaieEl = document.querySelector('.player-monnaie');
+        if (!monnaieEl) return;
         if (this.config.money) {
-            const blockMonnaie = document.createElement("div");
-            blockMonnaie.innerHTML = `<div>${account.user_info.monnaie} pts</div>`;
-            document.querySelector('.player-monnaie').appendChild(blockMonnaie);
+            monnaieEl.style.display = '';
+            monnaieEl.textContent = `${account.user_info.monnaie} pts`;
         } else {
-            document.querySelector(".player-monnaie").style.display = "none";
+            monnaieEl.style.display = 'none';
         }
     }
 
     updateWhitelist(account) {
         const playBtn = document.querySelector(".play-btn");
-        const playText = playBtn ? playBtn.querySelector(".play-text") : null;
+        if (!playBtn) return;
+        const playText = playBtn.querySelector(".play-text");
         if (this.config.whitelist_activate &&
             (!this.config.whitelist.includes(account.name) &&
                 !this.config.whitelist_roles.includes(account.user_info.role.name))) {
-            playBtn.style.backgroundColor = "#696969";
+            playBtn.style.background = "#52525b";
             playBtn.style.pointerEvents = "none";
             playBtn.style.boxShadow = "none";
+            playBtn.style.opacity = "0.6";
             if (playText) playText.textContent = t('unavailable');
         } else {
-            playBtn.style.backgroundColor = "#00bd7a";
+            playBtn.style.background = "";
             playBtn.style.pointerEvents = "auto";
-            playBtn.style.boxShadow = "2px 2px 5px rgba(0, 0, 0, 0.3)";
+            playBtn.style.boxShadow = "";
+            playBtn.style.opacity = "1";
             if (playText) playText.textContent = t('play');
         }
     }
 
     updateBackground(account) {
         return new Promise((resolve) => {
-            const defaultBg = '../src/assets/images/background/2.jpg';
+            const defaultBg = 'assets/images/background/2.jpg';
             let backgroundUrl = null;
 
             if (this.config.role_data && account.user_info && account.user_info.role) {
@@ -130,13 +144,13 @@ class Login {
             const finalBgUrl = backgroundUrl || defaultBg;
             const img = new Image();
             img.onload = () => {
-                document.body.style.background = `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${finalBgUrl}) black no-repeat center center scroll`;
+                document.body.style.background = `linear-gradient(rgba(8, 8, 12, 0.25), rgba(8, 8, 12, 0.25)), url(${finalBgUrl}) #08080c no-repeat center center`;
                 document.body.style.backgroundSize = 'cover';
                 resolve();
             };
 
             img.onerror = () => {
-                document.body.style.background = `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${defaultBg}) black no-repeat center center scroll`;
+                document.body.style.background = `linear-gradient(rgba(8, 8, 12, 0.25), rgba(8, 8, 12, 0.25)), url(${defaultBg}) #08080c no-repeat center center`;
                 document.body.style.backgroundSize = 'cover';
                 resolve();
             };
@@ -202,6 +216,26 @@ class Login {
         });
         elements.cancel2f.addEventListener("click", () => this.resetLoginForm(elements));
         elements.cancelEmail.addEventListener("click", () => this.resetLoginForm(elements));
+
+        const togglePassBtn = document.getElementById('toggle-password-btn');
+        if (togglePassBtn) {
+            togglePassBtn.addEventListener('click', () => {
+                const isPwd = elements.passwordInput.type === 'password';
+                elements.passwordInput.type = isPwd ? 'text' : 'password';
+                togglePassBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+            });
+        }
+
+        const submitOnEnter = (e) => {
+            if (e.key === 'Enter' && !elements.loginBtn.disabled) {
+                elements.loginBtn.click();
+            }
+        };
+        elements.mailInput.addEventListener('keydown', submitOnEnter);
+        elements.passwordInput.addEventListener('keydown', submitOnEnter);
+        elements.a2finput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') elements.loginBtn2f.click();
+        });
 
         elements.loginBtn2f.addEventListener("click", async () => {
             elements.infoLogin2f.innerHTML = t('connecting');
@@ -287,7 +321,8 @@ class Login {
             if (account_connect.A2F === true) {
                 this.toggleLoginCards("a2f");
                 elements.a2finput.value = "";
-                elements.cancelMojangBtn.disabled = false;
+                elements.cancel2f.disabled = false;
+                this.enableLoginForm(elements);
                 return;
             }
 

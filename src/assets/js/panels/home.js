@@ -29,9 +29,7 @@ const FEATURE_LINKS = {
     discord: "https://demonray.wstr.fr/discord"
 };
 
-
 const dataDirectory = process.env.APPDATA || (process.platform == 'darwin' ? `${process.env.HOME}/Library/Application Support` : process.env.HOME);
-const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 class Home {
     static id = "home";
@@ -46,6 +44,7 @@ class Home {
         this.initLaunch();
         this.initStatusServer();
         this.initBtn();
+        this.initNewsDrawer();
         this.initSocialBtns();
         this.initFeatureCards();
         this.initVideo();
@@ -61,6 +60,26 @@ class Home {
         document.getElementById('video-title').textContent = t('community_video');
         document.getElementById('play-video-btn').innerHTML = '&#9658;';
         document.getElementById('view-video-btn').textContent = t('view_video');
+    }
+
+    initNewsDrawer() {
+        const drawer = document.getElementById('news-drawer');
+        const toggleBtn = document.getElementById('news-toggle-btn');
+        const closeBtn = document.getElementById('news-drawer-close');
+        if (!drawer || !toggleBtn) return;
+
+        const setOpen = (open) => {
+            drawer.classList.toggle('open', open);
+            toggleBtn.classList.toggle('open', open);
+        };
+
+        toggleBtn.addEventListener('click', () => {
+            setOpen(!drawer.classList.contains('open'));
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => setOpen(false));
+        }
     }
 
     async initNews() {
@@ -88,7 +107,7 @@ class Home {
                 <div class="header-text">
                     <div class="title">${title}</div>
                 </div>
-                ${date.day ? `<div class="date"><div class="day">${date.day}</div><div class="month">${date.month}</div></div>` : ''}
+                ${date.day ? `<div class="date"><span class="day">${date.day}</span><span class="month">${date.month}</span></div>` : ''}
             </div>
             ${image ? `<div class="news-image" style="background-image: url('${image}');"></div>` : ''}
             <div class="news-content">
@@ -102,6 +121,7 @@ class Home {
 
     setServerIcon() {
         const serverImg = document.querySelector('.server-img');
+        if (!serverImg) return;
         serverImg.setAttribute("src", this.config.server_icon);
         if (!this.config.server_icon) {
             serverImg.style.display = "none";
@@ -132,12 +152,11 @@ class Home {
         const uuid = (await this.database.get('1234', 'accounts-selected')).value;
         const account = (await this.database.get(uuid.selected, 'accounts')).value;
         const ram = (await this.database.get('1234', 'ram')).value;
-        const javaPath = (await this.database.get('1234', 'java-path')).value;
-        const javaArgs = (await this.database.get('1234', 'java-args')).value;
-        const resolution = (await this.database.get('1234', 'screen')).value;
         const launcherSettings = (await this.database.get('1234', 'launcher')).value;
 
-        const screen = resolution.screen.width === '<auto>' ? false : { width: resolution.screen.width, height: resolution.screen.height };
+        const ignoredConfig = this.config.ignored
+            ? (Array.isArray(this.config.ignored) ? this.config.ignored : Object.values(this.config.ignored))
+            : [];
 
         return {
             url: urlpkg,
@@ -154,11 +173,10 @@ class Home {
             },
             verify: this.config.verify,
             ignored: [
-                ...(Array.isArray(this.config.ignored) ? this.config.ignored : Object.values(this.config.ignored)),
+                ...ignoredConfig,
                 "launcher_config",
             ],
             intelEnabledMac: process.platform === 'darwin' && process.arch === 'arm64',
-            downloadFileMultiple: 30,
             JVM_ARGS: [],
             GAME_ARGS: [],
             java: this.config.java,
@@ -189,7 +207,7 @@ class Home {
     updateProgressBar(progressBar, info, progress, size, text) {
         progressBar.style.display = "block";
         info.innerHTML = `${text} ${((progress / size) * 100).toFixed(0)}%`;
-        ipcRenderer.send('main-window-progress', { progress, size });
+        ipcRenderer.send('main-window-progress', { DL: progress, totDL: size });
         progressBar.value = progress;
         progressBar.max = size;
     }
@@ -216,7 +234,7 @@ class Home {
         progressBar.style.display = "none";
         info.style.display = "none";
         downloadContent.style.display = "none";
-        playBtn.style.display = "block";
+        playBtn.style.display = "flex";
         info.innerHTML = t('verification');
         new logger('Launcher', '#7289da');
         console.log('Close');
@@ -226,7 +244,7 @@ class Home {
         const nameServer = document.querySelector('.server-text .name');
         const serverMs = document.querySelector('.server-text .desc');
         const playersConnected = document.querySelector('.etat-text .text');
-        const online = document.querySelector(".etat-text .online");
+        const online = document.querySelector(".online");
 
         let ip = this.config.status.ip;
         let port = this.config.status.port;
@@ -253,9 +271,9 @@ class Home {
             const serverPing = await new Status(ip, port).getStatus();
             if (!serverPing.error) {
                 nameServer.textContent = this.config.status.nameServer;
-                serverMs.innerHTML = `<span class="green">${t('server_online')}</span> - ${serverPing.ms}${t('server_ping')}`;
-                online.classList.toggle("off");
-                playersConnected.textContent = serverPing.playersConnect;
+                serverMs.innerHTML = `<span class="green">${t('server_online')}</span> · ${serverPing.ms}${t('server_ping')}`;
+                online.classList.remove("off");
+                playersConnected.textContent = `${serverPing.playersConnect} joueurs`;
             } else {
                 nameServer.textContent = t('server_unavailable');
                 serverMs.innerHTML = `<span class="red">${t('server_closed')}</span>`;
@@ -268,8 +286,10 @@ class Home {
 
     async initVideo() {
         const videoContainer = document.querySelector('.ytb');
+        const drawerBody = document.querySelector('.news-drawer-body');
         if (!this.config.video_activate) {
-            videoContainer.style.display = 'none';
+            if (videoContainer) videoContainer.style.display = 'none';
+            if (drawerBody) drawerBody.classList.add('no-video');
             return;
         }
 
@@ -297,7 +317,7 @@ class Home {
         if (thumbnailImg && playButton) {
             thumbnailImg.src = youtubeThumbnailUrl;
             videoThumbnail.addEventListener('click', () => {
-                videoThumbnail.innerHTML = `<iframe width="500" height="290" src="${youtubeEmbedUrl}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+                videoThumbnail.innerHTML = `<iframe src="${youtubeEmbedUrl}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
             });
         }
     }
@@ -314,7 +334,7 @@ class Home {
             advertBanner.innerHTML = '';
             advertBanner.appendChild(scrollingText);
             scrollingText.classList.toggle('no-scroll', !this.config.alert_scroll);
-            advertBanner.style.display = 'block';
+            advertBanner.style.display = 'flex';
         } else {
             advertBanner.style.display = 'none';
         }
@@ -324,6 +344,12 @@ class Home {
         document.querySelector('.settings-btn').addEventListener('click', () => {
             changePanel('settings');
         });
+        const profilePill = document.getElementById('profile-pill-btn');
+        if (profilePill) {
+            profilePill.addEventListener('click', () => {
+                changePanel('settings');
+            });
+        }
     }
 
     initSocialBtns() {
@@ -364,7 +390,7 @@ class Home {
             const el = document.getElementById(id);
             if (!el) return;
             if (!url) {
-                el.style.opacity = '0.7';
+                el.style.opacity = '0.5';
                 el.style.cursor = 'not-allowed';
                 return;
             }
@@ -396,7 +422,6 @@ class Home {
         const modsConfigFile = path.join(launcherConfigDir, 'mods_config.json');
 
         if (!fs.existsSync(modsDir) || !fs.existsSync(modsConfigFile)) {
-            console.log("Mods directory or config not found, skipping mod verification (first launch).");
             return;
         }
 
@@ -418,48 +443,6 @@ class Home {
                     fs.renameSync(modFilePath, newModFilePath);
                 }
             }
-        }
-    }
-
-    displayEmptyModsMessage(modsListElement) {
-        const modElement = document.createElement('div');
-        modElement.innerHTML = `
-            <div class="mods-container-empty">
-              <h2>${t('optional_mods_not_downloaded')}</h2>
-            </div>`;
-        modsListElement.appendChild(modElement);
-    }
-
-    updateRole(account) {
-        const tooltipRole = document.querySelector('.player-tooltip-role');
-        const sidebarRole = document.querySelector('.player-role');
-
-        if (this.config.role && account.user_info.role) {
-            const roleName = account.user_info.role.name;
-            tooltipRole.textContent = roleName;
-            sidebarRole.textContent = roleName;
-        } else {
-            tooltipRole.style.display = 'none';
-            sidebarRole.style.display = 'none';
-        }
-    }
-
-    updateWhitelist(account) {
-        const playBtn = document.querySelector(".play-btn");
-        if (this.config.whitelist_activate &&
-            (!this.config.whitelist.includes(account.name) &&
-                !this.config.whitelist_roles.includes(account.user_info.role.name))) {
-            playBtn.style.background = "#696969";
-            playBtn.style.pointerEvents = "none";
-            playBtn.style.boxShadow = "none";
-            playBtn.style.opacity = "0.6";
-            playBtn.title = t('unavailable');
-        } else {
-            playBtn.style.background = "";
-            playBtn.style.pointerEvents = "auto";
-            playBtn.style.boxShadow = "";
-            playBtn.style.opacity = "1";
-            playBtn.title = t('play');
         }
     }
 }

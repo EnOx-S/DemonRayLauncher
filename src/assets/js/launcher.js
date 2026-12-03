@@ -183,9 +183,14 @@ class Launcher {
     }
 
     async refreshDataAndPreload() {
-        document.querySelector('.player-role').innerHTML = '';
-        document.querySelector('.player-monnaie').innerHTML = '';
-        document.querySelector('.player-tooltip-role').innerHTML = '';
+        const playerRole = document.querySelector('.player-role');
+        const playerMoney = document.querySelector('.player-monnaie');
+        const tooltipRole = document.querySelector('.player-tooltip-role');
+        const playerName = document.querySelector('.player-name');
+        if (playerRole) playerRole.innerHTML = '';
+        if (playerMoney) playerMoney.innerHTML = '';
+        if (tooltipRole) tooltipRole.innerHTML = '';
+        if (playerName) playerName.textContent = '';
 
         const loadPromises = [];
         loadPromises.push(this.initPreviewSkin());
@@ -193,6 +198,7 @@ class Launcher {
         const uuid = (await this.database.get('1234', 'accounts-selected')).value;
         const account = (await this.database.get(uuid.selected, 'accounts')).value;
 
+        this.updatePlayerName(account);
         this.updateRole(account);
         this.updateMoney(account);
         this.updateWhitelist(account);
@@ -211,9 +217,12 @@ class Launcher {
     }
 
     async refreshData() {
-        document.querySelector('.player-role').innerHTML = '';
-        document.querySelector('.player-monnaie').innerHTML = '';
-        document.querySelector('.player-tooltip-role').innerHTML = '';
+        const playerRole = document.querySelector('.player-role');
+        const playerMoney = document.querySelector('.player-monnaie');
+        const tooltipRole = document.querySelector('.player-tooltip-role');
+        if (playerRole) playerRole.innerHTML = '';
+        if (playerMoney) playerMoney.innerHTML = '';
+        if (tooltipRole) tooltipRole.innerHTML = '';
         await this.initPreviewSkin();
         await this.initOthers();
     }
@@ -236,10 +245,18 @@ class Launcher {
         const uuid = (await this.database.get('1234', 'accounts-selected')).value;
         const account = (await this.database.get(uuid.selected, 'accounts')).value;
 
+        this.updatePlayerName(account);
         this.updateRole(account);
         this.updateMoney(account);
         this.updateWhitelist(account);
         this.updateBackground(account);
+    }
+
+    updatePlayerName(account) {
+        const playerName = document.querySelector('.player-name');
+        if (playerName && account?.name) {
+            playerName.textContent = account.name;
+        }
     }
 
     updateRole(account) {
@@ -248,17 +265,25 @@ class Launcher {
 
         if (this.config.role && account.user_info.role) {
             const roleName = account.user_info.role.name;
-            tooltipRole.textContent = roleName;
-            sidebarRole.textContent = roleName;
+            if (tooltipRole) {
+                tooltipRole.style.display = '';
+                tooltipRole.textContent = roleName;
+            }
+            if (sidebarRole) {
+                sidebarRole.style.display = '';
+                sidebarRole.textContent = roleName;
+            }
         } else {
-            tooltipRole.style.display = 'none';
-            sidebarRole.style.display = 'none';
+            if (tooltipRole) tooltipRole.style.display = 'none';
+            if (sidebarRole) sidebarRole.style.display = 'none';
         }
     }
 
     updateMoney(account) {
         const monnaieEl = document.querySelector('.player-monnaie');
+        if (!monnaieEl) return;
         if (this.config.money) {
+            monnaieEl.style.display = '';
             monnaieEl.textContent = `${account.user_info.monnaie} pts`;
         } else {
             monnaieEl.style.display = 'none';
@@ -312,7 +337,7 @@ class Launcher {
 
     preloadBackground(account) {
         return new Promise((resolve) => {
-            const defaultBg = '../src/assets/images/background/2.jpg';
+            const defaultBg = 'assets/images/background/2.jpg';
             let backgroundUrl = null;
 
             if (this.config.role_data && account.user_info && account.user_info.role) {
@@ -368,7 +393,7 @@ class Launcher {
     }
 
     updateBackground(account) {
-        const defaultBg = '../src/assets/images/background/2.jpg';
+        const defaultBg = 'assets/images/background/2.jpg';
         let backgroundUrl = null;
 
         if (this.config.role_data && account.user_info && account.user_info.role) {
@@ -400,14 +425,14 @@ class Launcher {
         }
 
         const overlay = document.getElementById('bg-transition-overlay');
-        overlay.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${finalBgUrl})`;
+        overlay.style.backgroundImage = `linear-gradient(rgba(8, 8, 12, 0.25), rgba(8, 8, 12, 0.25)), url(${finalBgUrl})`;
 
         requestAnimationFrame(() => {
             overlay.style.opacity = '1';
         });
 
         setTimeout(() => {
-            document.body.style.background = `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${finalBgUrl}) black no-repeat center center scroll`;
+            document.body.style.background = `linear-gradient(rgba(8, 8, 12, 0.25), rgba(8, 8, 12, 0.25)), url(${finalBgUrl}) #08080c no-repeat center center`;
             document.body.style.backgroundSize = 'cover';
             overlay.style.opacity = '0';
         }, 550);

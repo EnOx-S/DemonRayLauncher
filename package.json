@@ -1,7 +1,7 @@
 {
     "name": "demonray-launcher",
     "productName": "DemonRay Launcher",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Launcher pour le serveur RP - DemonRay",
     "main": "src/app.js",
     "author": "EnOx_S, AXO",

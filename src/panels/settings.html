@@ -1,90 +1,93 @@
-<link rel='stylesheet' href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
-    rel="stylesheet">
 <div class="settings-content">
-    <div class="tabs-settings-btn">
-        <button style="margin-top: 40px;" class="tab-btn-css tab-btn active-tab-btn default-tab-btn"
-            id="accounts-tab"></button>
-        <button class="tab-btn-css tab-btn" id="ram-tab"></button>
-        <button class="tab-btn-css tab-btn" id="launch-tab"></button>
-        <button class="tab-btn-css tab-btn" id="mods-tab"></button>
-        <button class="tab-btn-css save-tabs-btn" id="save-tab"></button>
-    </div>
+    <div class="settings-backdrop"></div>
 
-    <div class="tabs-settings-content active-tab-content">
-        <div class="center-align">
-            <button class="add-account" id="add-account-btn"></button>
-            <div class="accounts"></div>
+    <aside class="tabs-settings-btn">
+        <div class="settings-sidebar-header">
+            <span class="settings-sidebar-title" id="settings-sidebar-title">PARAMÈTRES</span>
         </div>
-    </div>
 
-    <div class="tabs-settings-content">
-        <div class="settings-content-scroll">
-            <div class="title-settings" id="ram-title"></div>
-            <div class="java-settings">
-                <div class="information" id="ram-info"></div>
-                <div class="ram-info">
-                    <div class="memory-slider" min="0.5" max="8" step="0.5">
-                        <div class="slider-touch-left">
-                            <span value="0 Go"></span>
+        <div class="settings-nav-list">
+            <button class="tab-btn-css tab-btn active-tab-btn default-tab-btn" id="accounts-tab"></button>
+            <button class="tab-btn-css tab-btn" id="ram-tab"></button>
+            <button class="tab-btn-css tab-btn" id="launch-tab"></button>
+        </div>
+
+        <button class="tab-btn-css save-tabs-btn" id="save-tab"></button>
+    </aside>
+
+    <main class="settings-main">
+        <div class="tabs-settings-content active-tab-content">
+            <div class="settings-panel-inner">
+                <div class="settings-panel-header">
+                    <h2 class="title-settings" id="accounts-title">Comptes</h2>
+                    <button class="add-account" id="add-account-btn"></button>
+                </div>
+                <div class="accounts"></div>
+            </div>
+        </div>
+
+        <div class="tabs-settings-content">
+            <div class="settings-panel-inner">
+                <div class="settings-panel-header">
+                    <h2 class="title-settings" id="ram-title"></h2>
+                </div>
+
+                <div class="java-settings">
+                    <div class="ram-info">
+                        <div class="memory-slider" min="0.5" max="8" step="0.5">
+                            <div class="slider-touch-left">
+                                <span value="0 Go"></span>
+                            </div>
+                            <div class="slider-touch-right">
+                                <span value="0 Go"></span>
+                            </div>
+                            <div class="slider-line">
+                                <span></span>
+                            </div>
                         </div>
-                        <div class="slider-touch-right">
-                            <span value="0 Go"></span>
-                        </div>
-                        <div class="slider-line">
-                            <span></span>
+
+                        <div class="ram-info-block">
+                            <span id="total-ram"></span>
+                            <span class="ram-sep">·</span>
+                            <span id="free-ram"></span>
                         </div>
                     </div>
 
-                    <div class="ram-info-block">
-                        <span id="total-ram"></span><br>
-                        <span id="free-ram"></span>
-                    </div>
+                    <div class="information" id="ram-info"></div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="tabs-settings-content">
-        <div class="center-page">
-            <div class="title-settings" id="launch-title"></div>
-            <div class="java-settings launch-options-container">
+        <div class="tabs-settings-content">
+            <div class="settings-panel-inner">
+                <div class="settings-panel-header">
+                    <h2 class="title-settings" id="launch-title"></h2>
+                </div>
+
                 <div class="launch-options">
-                    <div class="launch-option" data-tooltip-id="close-launcher-text">
+                    <div class="launch-option">
                         <input type="checkbox" class="checkbox-settings" id="launcher-close">
                         <label for="launcher-close" class="launch-icon-btn">
-                            <i class="fas fa-window-minimize"></i>
+                            <i class="bi bi-window-dash"></i>
+                            <span class="launch-option-text" id="close-launcher-text"></span>
                         </label>
-                        <span class="launch-tooltip" id="close-launcher-text"></span>
                     </div>
-                    <div class="launch-option" data-tooltip-id="close-all-text">
+                    <div class="launch-option">
                         <input type="checkbox" class="checkbox-settings" id="launcher-close-all">
                         <label for="launcher-close-all" class="launch-icon-btn">
-                            <i class="fas fa-times-circle"></i>
+                            <i class="bi bi-x-circle"></i>
+                            <span class="launch-option-text" id="close-all-text"></span>
                         </label>
-                        <span class="launch-tooltip" id="close-all-text"></span>
                     </div>
-                    <div class="launch-option" data-tooltip-id="open-launcher-text">
+                    <div class="launch-option">
                         <input type="checkbox" class="checkbox-settings" id="launcher-open">
                         <label for="launcher-open" class="launch-icon-btn">
-                            <i class="fas fa-window-restore"></i>
+                            <i class="bi bi-window-stack"></i>
+                            <span class="launch-option-text" id="open-launcher-text"></span>
                         </label>
-                        <span class="launch-tooltip" id="open-launcher-text"></span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="tabs-settings-content">
-        <div class="settings-content-scroll">
-            <div class="center-page">
-                <div class="title-settings" id="mods-title"></div>
-                <div class="mods-info">
-                    <div class="information" id="mods-info"></div>
-                    <div class="mods-list" id="mods-list"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 </div>

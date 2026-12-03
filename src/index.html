@@ -1,15 +1,28 @@
+<!DOCTYPE html>
 <html>
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="assets/css/index.css">
     </head>
     <body>
-        <div id="splash" style="display:none">
-            <img class="splash" src="assets/images/icon.png" />
-            <p class="splash-message" id="splash-message"></p>
-            <p class="splash-author"><span class="author" id="splash-author"></span></p>
-            <p class="message" id="update-message"></p>
-            <progress value="0" max="0"></progress>
+        <div class="splash-bg"></div>
+        <div class="splash-scrim"></div>
+
+        <div id="splash" class="splash-shell" style="display:none">
+            <div class="splash-top">
+                <span class="splash-brand">DEMONRAY</span>
+            </div>
+
+            <div class="splash-center">
+                <img class="splash" src="assets/images/icon.png" alt="DemonRay" />
+                <p class="splash-message" id="splash-message"></p>
+                <p class="splash-author"><span class="author" id="splash-author"></span></p>
+            </div>
+
+            <div class="splash-bottom">
+                <p class="message" id="update-message"></p>
+                <progress value="0" max="0"></progress>
+            </div>
         </div>
         <script src="assets/js/index.js" type="module"></script>
     </body>

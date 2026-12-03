@@ -1,125 +1,106 @@
-<style class="bodyimg"></style>
 <div class="home-content">
-    <aside class="sidebar">
-        <div class="sidebar-top">
-            <div class="player-avatar-wrapper">
-                <div class="player-head"></div>
-                <div class="player-tooltip">
-                    <div class="player-tooltip-role"></div>
-                    <div class="player-monnaie"></div>
+    <div class="helios-scrim-top"></div>
+    <div class="helios-scrim-bottom"></div>
+    <div class="helios-scrim-left"></div>
+
+    <!-- Barre haute façon Helios -->
+    <header class="helios-header">
+        <div class="header-left">
+            <div class="brand-block">
+                <img class="brand-icon" src="assets/images/icon.png" alt="DemonRay">
+                <div class="brand-text">
+                    <span class="brand-name">DEMON<span class="brand-accent">RAY</span></span>
                 </div>
             </div>
-            <div class="player-role"></div>
-        </div>
-        <div class="sidebar-middle">
-            <button class="sidebar-social-btn" id="social-web-btn" title="Website" aria-label="Website">
-                <i class="bi bi-globe2" aria-hidden="true"></i>
-            </button>
-            <button class="sidebar-social-btn" id="social-discord-btn" title="Discord" aria-label="Discord">
-                <i class="bi bi-discord" aria-hidden="true"></i>
-            </button>
-            <button class="sidebar-social-btn" id="social-youtube-btn" title="YouTube" aria-label="YouTube">
-                <i class="bi bi-youtube" aria-hidden="true"></i>
-            </button>
-            <button class="sidebar-social-btn" id="social-tiktok-btn" title="TikTok" aria-label="TikTok">
-                <i class="bi bi-tiktok" aria-hidden="true"></i>
-            </button>
-        </div>
-        <div class="sidebar-bottom">
-            <button class="settings-btn icon-settings" id="settings-btn"></button>
-        </div>
-    </aside>
 
-    <main class="main-content">
+            <div class="header-divider"></div>
+
+            <div class="server">
+                <img class="server-img" alt="">
+                <span class="online off"></span>
+                <span class="server-text">
+                    <span class="name" id="server-name"></span>
+                    <span class="server-sep">·</span>
+                    <span class="desc" id="server-desc"></span>
+                </span>
+                <span class="etat-text">
+                    <span class="text" id="players-connected"></span>
+                </span>
+            </div>
+        </div>
+
+        <div class="advert-banner" id="advert-banner" style="display:none;"></div>
+
+        <div class="header-right">
+            <div class="header-socials">
+                <button class="sidebar-social-btn" id="social-web-btn" title="Site Web" aria-label="Website">
+                    <i class="bi bi-globe2" aria-hidden="true"></i>
+                </button>
+                <button class="sidebar-social-btn" id="social-discord-btn" title="Discord" aria-label="Discord">
+                    <i class="bi bi-discord" aria-hidden="true"></i>
+                </button>
+                <button class="sidebar-social-btn" id="social-youtube-btn" title="YouTube" aria-label="YouTube">
+                    <i class="bi bi-youtube" aria-hidden="true"></i>
+                </button>
+                <button class="sidebar-social-btn" id="social-tiktok-btn" title="TikTok" aria-label="TikTok">
+                    <i class="bi bi-tiktok" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <button class="player-pill" id="profile-pill-btn" type="button">
+                <div class="player-head"></div>
+                <div class="player-meta">
+                    <div class="player-name"></div>
+                    <div class="player-sub">
+                        <span class="player-role"></span>
+                        <span class="player-monnaie"></span>
+                    </div>
+                </div>
+                <div class="player-tooltip-role" style="display:none;"></div>
+            </button>
+
+            <button class="settings-btn" id="settings-btn" title="Paramètres" aria-label="Settings">
+                <i class="bi bi-gear-fill"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Scène centrale ouverte pour laisser l'artwork respirer -->
+    <main class="helios-stage">
         <div class="welcome-block">
             <p class="welcome-subtitle">BIENVENUE SUR</p>
             <h1 class="welcome-title">
                 <span class="welcome-demon">DEMON</span><span class="welcome-ray">RAY</span>
             </h1>
-            <p class="welcome-tagline">⚔️ Respire. Combat. Deviens une légende. 🌙</p>
+            <p class="welcome-tagline">Respire. Combat. Deviens une légende.</p>
         </div>
-        <div class="play-element">
-            <!-- <button class="play-btn" id="play-btn">PLAY</button> -->
-             <button class="play-btn" id="play-btn">
-                <span class="play-icon"></span>
-                <span class="play-text">JOUER</span>
+    </main>
+
+    <!-- Tiroir Actualités & Vidéo escamotable (style Helios) -->
+    <section class="news-drawer" id="news-drawer">
+        <div class="news-drawer-header">
+            <div class="news-drawer-title-group">
+                <h2 class="news-drawer-title">Actualités &amp; Communauté</h2>
+                <button class="news-external-link" id="feature-news" type="button">
+                    <span>Voir sur le site</span>
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </button>
+            </div>
+            <button class="news-drawer-close" id="news-drawer-close" type="button">
+                <span>Fermer</span>
+                <i class="bi bi-chevron-down"></i>
             </button>
-            <div class="download-content">
-                <div class="text-download" id="text-download"></div>
-                <progress value="0" max="0" class="progress-bar"></progress>
-            </div>
         </div>
 
-        <div class="features-container">
-            <div class="feature-card" id="feature-news" style="--feature-bg: url('../../images/logo/rengoku.png');">
-                <div class="feature-left">
-                    <div class="feature-icon"><i class="bi bi-newspaper"></i></div>
-                    <h3 class="feature-title">ACTUALITÉS</h3>
-                    <p class="feature-description">Les dernières infos du serveur</p>
-                    <div class="feature-arrow">→</div>
-                </div>
+        <div class="news-drawer-body">
+            <div class="news-section">
+                <div class="news-list"></div>
             </div>
 
-            <div class="feature-card" id="feature-shop" style="--feature-bg: url('../../images/logo/tomioka.png');">
-                <div class="feature-left">
-                    <div class="feature-icon"><i class="bi bi-shop"></i></div>
-                    <h3 class="feature-title">BOUTIQUE</h3>
-                    <p class="feature-description">Accédez à la boutique</p>
-                    <div class="feature-arrow">→</div>
-                </div>
-            </div>
-
-            <div class="feature-card" id="feature-vote" style="--feature-bg: url('../../images/logo/muichiro.png');">
-                <div class="feature-left">
-                    <div class="feature-icon"><i class="bi bi-hand-thumbs-up-fill"></i></div>
-                    <h3 class="feature-title">VOTE</h3>
-                    <p class="feature-description">Votez pour le serveur</p>
-                    <div class="feature-arrow">→</div>
-                </div>
-            </div>
-
-            <div class="feature-card" id="feature-wiki" style="--feature-bg: url('../../images/logo/mitsuri.png');">
-                <div class="feature-left">
-                    <div class="feature-icon"><i class="bi bi-book-fill"></i></div>
-                    <h3 class="feature-title">WIKI</h3>
-                    <p class="feature-description">Consultez notre wiki</p>
-                    <div class="feature-arrow">→</div>
-                </div>
-            </div>
-
-            <div class="feature-card" id="feature-discord" style="--feature-bg: url('../../images/logo/sanemi.png');">
-                <div class="feature-left">
-                    <div class="feature-icon"><i class="bi bi-discord"></i></div>
-                    <h3 class="feature-title">DISCORD</h3>
-                    <p class="feature-description">Rejoignez notre communauté</p>
-                    <div class="feature-arrow">→</div>
-                </div>
-            </div>
-        </div>
-
-        <section class="news-section">
-            <div class="news-list"></div>
-        </section>
-        <aside class="info-section">
-            <div class="info-item">
-                <div class="server">
-                    <img class="server-img" />
-                    <div class="server-text">
-                        <div class="name" id="server-name"></div>
-                        <div class="desc" id="server-desc"></div>
-                    </div>
-                    <div class="etat-text">
-                        <div class="text" id="players-connected"></div>
-                        <div class="online off"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="info-item ytb-container">
+            <aside class="info-section ytb-container">
                 <div class="ytb">
                     <div class="ytb-header">
-                        <div class="header-text">
-                            <div class="title-change" id="video-title"></div>
-                        </div>
+                        <div class="title-change" id="video-title"></div>
                     </div>
                     <div class="video">
                         <div class="youtube-thumbnail">
@@ -127,12 +108,43 @@
                             <button class="ytb-play-btn" id="play-video-btn"></button>
                         </div>
                         <div class="video-credits"></div>
-                        <div class="icon-ytb ytb-btn" id="view-video-btn"></div>
+                        <button class="ytb-btn" id="view-video-btn" type="button"></button>
                     </div>
                 </div>
-            </div>
-        </aside>
+            </aside>
+        </div>
+    </section>
 
-        <!-- <div class="advert-banner" id="advert-banner" style="display:none;"></div> -->
-    </main>
+    <!-- Barre basse signature Helios -->
+    <footer class="helios-footer">
+        <div class="footer-links">
+            <button class="news-toggle-btn" id="news-toggle-btn" type="button">
+                <span>Actualités</span>
+                <i class="bi bi-chevron-up news-toggle-chevron"></i>
+            </button>
+
+            <div class="footer-divider"></div>
+
+            <button class="footer-link-btn" id="feature-shop" type="button">Boutique</button>
+            <button class="footer-link-btn" id="feature-vote" type="button">Vote</button>
+            <button class="footer-link-btn" id="feature-wiki" type="button">Wiki</button>
+            <button class="footer-link-btn" id="feature-discord" type="button">Discord</button>
+        </div>
+
+        <div class="footer-center">
+            <div class="download-content">
+                <div class="download-meta">
+                    <div class="text-download" id="text-download"></div>
+                </div>
+                <progress value="0" max="0" class="progress-bar"></progress>
+            </div>
+        </div>
+
+        <div class="play-element">
+            <button class="play-btn" id="play-btn">
+                <span class="play-icon"></span>
+                <span class="play-text">JOUER</span>
+            </button>
+        </div>
+    </footer>
 </div>
