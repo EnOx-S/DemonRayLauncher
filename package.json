@@ -1,12 +1,12 @@
 {
     "name": "demonray-launcher",
     "productName": "DemonRay Launcher",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "Launcher pour le serveur RP - DemonRay",
     "main": "src/app.js",
     "author": "EnOx_S, AXO",
-    "env": "panel",
-    "settings": "https://demonray.wstr.fr/launcher-panel",
+    "env": "azuriom",
+    "settings": "https://demonray.wstr.fr/",
     "scripts": {
         "start": "cross-env-shell NODE_ENV=dev electron .",
         "build": "node build.js --obf=true --build=platform",
